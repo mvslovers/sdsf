@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Fixed
+
+- **IBM Personal Communications showed `X PROG753` and a blank screen on every list panel** (LOG, DA, I, O, H, ST, PR, INIT). The panel `isflist` ended its dynamic area with an attribute character, for which Wally ISPF sends an extended highlighting value that is not defined (X'40'); x3270 and wc3270 ignore it, Personal Communications refuses the whole screen. The panel now ends the area with a plain character. A new test, `datastream.lua`, checks the extended attributes of every list panel. (#82)
+
 ## [1.2.0] - 2026-11-13
 
 The first release of SDSF: a spool and system display facility for MVS 3.8j

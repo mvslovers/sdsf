@@ -83,6 +83,7 @@ Tests that need a particular user or system:
 |---|---|
 | `authz.lua` | a TN3270 user without SDSF.OPER and without JESSPOOL profiles (`MBT_TARGET_TN3270_USER=HERC02 ...`); with IBMUSER it skips |
 | `colors.lua` | an mbt with `t:color`; otherwise it skips |
+| `datastream.lua` | an mbt with `t:badattrs`; otherwise it skips |
 | `wtor.lua` | the outstanding ZSWA WTOR from the hook |
 | `i.lua`, `overtype.lua` | the held ZSIN |
 | `da.lua` | the ZSWA job as a running batch job |
