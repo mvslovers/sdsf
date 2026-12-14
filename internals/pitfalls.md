@@ -5,6 +5,7 @@ What has cost time before. Most of it was measured on TK5 or MVS/CE. `#25` colle
 ## Wally ISPF
 
 - **An attribute at the end of a panel line is not sent.** An input field in the line above a dynamic area runs on into the area. That is why the command row is part of `ISFLIST`'s dynamic area: SDSF fills and reads its fields itself.
+- **Do not end a dynamic area row with its attribute character.** For the closing `#` of `#ISFBUF ---#` in `isflist`, Wally ISPF sends a field with extended highlighting X'40' (`SA 41=40`), three columns before the character. The value is not defined; x3270 and wc3270 ignore it, IBM Personal Communications refuses the screen with PROG753 and shows only the title (#82). The row now ends in a plain `-`. `test/tso/datastream.lua` checks every extended attribute pair of the list panels (needs an mbt with `t:badattrs`).
 - **The data stream of a screen is cut at 3584 bytes.** Beyond that, ISPF sends null bytes, which overwrite the title and cut off the last rows. Each colour change in a dynamic area costs about 10 bytes, so use one attribute per run of overtypeable fields. This is why PRTY and C on I are one input field (#56).
 - **Colour in a dynamic area:** a row without its own attribute gets the colour of the last field before the area. White in an area needs an attribute byte, which shifts the text by one column, so the outstanding replies on LOG are bright blue, not white.
 - **Two dynamic areas in one panel** gave DISPLAY RC 20.

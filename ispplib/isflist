@@ -12,7 +12,7 @@
  # AREA(DYNAMIC) EXTEND(ON) SCROLL(ON) COLOR(BLUE)
 )BODY WIDTH(&ZSCREENW) EXPAND(//)
 !ISFLN1 / /
-#ISFBUF ------------------------/-/-----------------------------------------#
+#ISFBUF ------------------------/-/------------------------------------------
 )INIT
   .CURSOR = &ISFCSR
   .CSRPOS = &ISFCSRP
