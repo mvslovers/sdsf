@@ -180,13 +180,13 @@ included.
 #fmt("/ command")
 
 Gives #var("command") to the system as an operator command. The command is
-everything that follows the #cmd("/"); it may begin with a blank or follow
+everything that follows the #cmd("/")\; it may begin with a blank or follow
 the slash at once.
 
 You need update access to #cmd("SDSF.OPER") (@ref-auth). Without it SDSF
 answers #cmd("NOT AUTHORIZED FOR CMD"). When SDSF cannot get the authority to
 give the command, the answer is #cmd("COMMAND NOT AUTHORIZED"). A command that
-the system does not accept still gets #cmd("COMMAND ISSUED"); the answer of
+the system does not accept still gets #cmd("COMMAND ISSUED")\; the answer of
 the system is in the log. A #cmd("/") with no command
 after it gets #cmd("NO COMMAND PROVIDED"), and the cursor stands right after
 the slash. When the command has been given, the message is
@@ -247,7 +247,7 @@ commands do the same.
     panel you came from.],
 )
 
-Anything else gives #cmd("INVALID OPTION"); SDSF's own commands do not work in
+Anything else gives #cmd("INVALID OPTION")\; SDSF's own commands do not work in
 the help. The help also says #cmd("END OF TOPIC") at the end of a topic,
 #cmd("PANEL NOT FOUND") when a panel is missing from the help library, and
 #cmd("NO HELP FOR THIS PANEL YET") when there is no help for a panel; you then
@@ -318,7 +318,7 @@ the last one prints.
 
 Without a class, the print goes with the output of your session. The message
 is #cmd("PRINT OPENED"). When a file is open already, the answer is
-#cmd("PRINT ALREADY OPEN"); when SDSF cannot open the file,
+#cmd("PRINT ALREADY OPEN")\; when SDSF cannot open the file,
 #cmd("PRINT OPEN ERROR"). A class, a number of copies or a forms name that is
 wrong gets #cmd("PARM INVALID"), and a word after the forms name
 #cmd("TOO MANY PARMS").
@@ -341,7 +341,7 @@ volume or disposition that is wrong #cmd("PARM INVALID").
 
 #cmd("PRINT CLOSE") closes the file; a SYSOUT data set is then printed. The
 message is #cmd("PRINT CLOSED"), the number of lines and #cmd("LINE"). When
-no file is open the answer is #cmd("PRINT NOT OPENED"); an operand gets
+no file is open the answer is #cmd("PRINT NOT OPENED")\; an operand gets
 #cmd("TOO MANY PARMS"). A file that is still
 open when you leave SDSF is closed for you.
 
@@ -401,7 +401,7 @@ Shows the Status panel.
   [#var("classes")], [Up to 6 characters, A to Z and 0 to 9, directly after
     #cmd("ST"). The first word is thus at most 8 characters long. Without
     classes the panel shows all classes, and the title says
-    #cmd("SDSF STATUS DISPLAY ALL CLASSES"); with classes, it says
+    #cmd("SDSF STATUS DISPLAY ALL CLASSES")\; with classes, it says
     #cmd("SDSF STATUS DISPLAY CLASS x").],
   [#var("name")], [A job name or a pattern, up to 8 characters. The
     characters #cmd("*") and #cmd("%") are wildcards: #cmd("*") stands for any
@@ -565,7 +565,7 @@ Shows the Printer panel. You may give up to four words.
 #deflist(width: 1.35in,
   [#var("n")], [A printer number.],
   [#var("n")-#var("m")], [The printers from #var("n") to #var("m"). #var("n")
-    must not be higher than #var("m"); #cmd("2-1") is refused.],
+    must not be higher than #var("m")\; #cmd("2-1") is refused.],
   [#cmd("LCL")], [The local printers.],
   [#cmd("Rn")], [A remote printer.],
   [#cmd("RMT")], [The remote printers.],
@@ -577,7 +577,7 @@ does not accept #cmd("RMn"), which #cmd("DEST") does. A word that is none of
 these gets #cmd("PARM INVALID"), and the cursor stands on it. Five words get
 #cmd("TOO MANY PARMS").
 
-You need read access to #cmd("SDSF.OPER"); without it the answer is
+You need read access to #cmd("SDSF.OPER")\; without it the answer is
 #cmd("COMMAND NOT AUTHORIZED"). #cmd("PREFIX") and #cmd("DEST") do not limit
 this panel.
 
@@ -601,7 +601,7 @@ panel.
 #idx("system log")
 #fmt("LOG")
 
-Shows the system log. You need read access to #cmd("SDSF.OPER"); without it
+Shows the system log. You need read access to #cmd("SDSF.OPER")\; without it
 the answer is #cmd("COMMAND NOT AUTHORIZED"). #cmd("LOG") takes no operand:
 with one, the lists answer #cmd("INVALID COMMAND") and the primary option menu
 #cmd("NOT AVAILABLE YET"). On the log itself, #cmd("LOG") only clears the
@@ -811,7 +811,7 @@ A #cmd("LOCATE") with no operand gets #cmd("TOO FEW PARMS"), and with two,
 #cmd("TOO MANY PARMS"). Any other operand gets #cmd("PARM INVALID").
 
 Examples: #cmd("LOCATE 5") puts line 5 at the top; #cmd("L 0") goes to the
-top; #cmd("LOCATE ABC") gets #cmd("PARM INVALID"); #cmd("L 5 6") gets
+top; #cmd("LOCATE ABC") gets #cmd("PARM INVALID")\; #cmd("L 5 6") gets
 #cmd("TOO MANY PARMS").
 
 === TOP and BOTTOM <ref-cmd-top>
@@ -1040,7 +1040,7 @@ Examples: #cmd("DEST LOCAL"), #cmd("DEST R7"). #cmd("DEST XYZZY") gets
 #cmd("INPUT ON") adds the input of a job (its JCL and the data in the stream)
 to the data sets that the Job Data Set panel lists, and that you get with
 #cmd("S") on a job. The default is #cmd("OFF"). #cmd("INPUT") with no operand
-gets #cmd("TOO FEW PARMS"); with two, #cmd("TOO MANY PARMS"); with another
+gets #cmd("TOO FEW PARMS")\; with two, #cmd("TOO MANY PARMS")\; with another
 word, #cmd("PARM INVALID"). SDSF does not keep the setting.
 
 === SET <ref-cmd-set>
@@ -1079,7 +1079,7 @@ SYSID ?")
 
 Chooses the system whose log to show. #var("name") is a system ID of up to 4
 characters; a longer one gets #cmd("PARM INVALID"). With no operand the answer
-is #cmd("TOO FEW PARMS"); with two, #cmd("TOO MANY PARMS"). #cmd("SYSID ?")
+is #cmd("TOO FEW PARMS")\; with two, #cmd("TOO MANY PARMS"). #cmd("SYSID ?")
 puts #cmd("SYSID xxxx") on the command line.
 
 On the log, the command takes effect at once. The log of a system other than

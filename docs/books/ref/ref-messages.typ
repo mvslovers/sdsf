@@ -129,7 +129,7 @@ name the commands that give each one; their syntax is in @ref-cmd.
     [#msg("INVALID SYNTAX")], [A command or an overtyped value could not be
       read. It is given by #cmd("FIND") (see @ref-messages-find); by
       #cmd("PREFIX") when x or y is longer than one character, when they are
-      the same, or when one of them is #cmd("?") or #cmd("&"); by
+      the same, or when one of them is #cmd("?") or #cmd("&")\; by
       #cmd("ACTION ?") when it is not the only word; and by overtyping SFORM, SFCB or
       SEP on the Printer panel with a value that does not fit them.],
     [#msg("INCONSISTENT PARAMETERS")], [Only #cmd("FIND") gives this message
@@ -152,7 +152,7 @@ name the commands that give each one; their syntax is in @ref-cmd.
     [#cmd("DA")], [A word that is none of #cmd("JOB"), #cmd("TSU"), #cmd("STC"),
       #cmd("INIT"), #cmd("IN"), #cmd("OUT"), #cmd("TRANS"), #cmd("READY"), also
       with #cmd("O") or #cmd("NO") in front, and #cmd("ALL"), #cmd("ALLT"),
-      #cmd("ALLP"); two words with #cmd("O") in front; #cmd("ALL"),
+      #cmd("ALLP")\; two words with #cmd("O") in front; #cmd("ALL"),
       #cmd("ALLT") or #cmd("ALLP") together with another word.],
     [#cmd("I")], [A parameter other than #cmd("H") or #cmd("NH"), or one longer
       than eight characters.],
@@ -220,7 +220,7 @@ not apply to a list. The command is described in @ref-cmd.
       #cmd("WORD  'x' FOUND"), #cmd("PREFIX 'x' FOUND") or
       #cmd("SUFFIX 'x' FOUND"). The message shows as much of the string as
       fits.],
-    [#msg("n CHARS 'x' FOUND")], [The same for FIND with #cmd("ALL"); the screen goes
+    [#msg("n CHARS 'x' FOUND")], [The same for FIND with #cmd("ALL")\; the screen goes
       to the first hit. On the log and on the output n is the number of hits:
       a line that holds the string twice counts twice. n stands in seven
       columns, and with #cmd("CHARS") and #cmd("WORD") two blanks follow it,
