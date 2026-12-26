@@ -487,7 +487,7 @@ A return code says only that a job ran. Check that:
   every entry as not found;
 - the six libraries are no longer in the catalog;
 - #cmd("SYS1.LPALIB") and #cmd("SYS1.AOST4") have no member
-  #cmd("IGX00011");
+  #cmd("IGX00011")\;
 - no logon procedure or CLIST still names a library of SDSF, and no
   #cmd("ISP@PRIM") still has an option that starts it.
 

@@ -313,7 +313,7 @@ JESSPOOLHERC02.*                                    TEAM    READ
 
 The group TEAM now has read access to the jobs whose owner is #cmd("HERC02").
 A job of HERC02 that has no owner, such as #cmd("HERC02A") submitted without
-#cmd("USER="), is asked about as #cmd(".HERC02A"); this profile does not cover
+#cmd("USER="), is asked about as #cmd(".HERC02A")\; this profile does not cover
 it, and #cmd("*") decides for it. For the jobs of the other users nothing
 changes. The profile #cmd("HERC02.*") sorts after
 #cmd("*"), so it is the one that counts for the jobs of #cmd("HERC02")

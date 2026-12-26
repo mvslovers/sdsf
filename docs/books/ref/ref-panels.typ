@@ -172,7 +172,7 @@ that is none of the values above gives #cmd("INVALID SCROLL AMOUNT").
 *Keys.* The End key (PF3) leaves SDSF. The Help key (PF1) shows the help of the
 menu, from which the contents of the help can be reached.
 
-*Profile variables.* #cmd("ISFS"); and #cmd("ISFACT"), #cmd("ISFPFX") and
+*Profile variables.* #cmd("ISFS")\; and #cmd("ISFACT"), #cmd("ISFPFX") and
 #cmd("ISFDST") through the commands that set them.
 
 == ST: Status <ref-panels-st>
@@ -598,7 +598,7 @@ taken as a job name, and nothing is listed.
 *Action characters.* #cmd("?") and #cmd("S") work as on the Status panel.
 #cmd("O") releases the held output for printing (#cmd("$O")). It gives
 #cmd("NOT AUTHORIZED FOR JOB") without update access. The others give
-#cmd("ACTION NOT AVAILABLE YET"); to purge, use #cmd("P") on the Status panel.
+#cmd("ACTION NOT AVAILABLE YET")\; to purge, use #cmd("P") on the Status panel.
 
 *Overtyping.* #cmd("DEST") can be overtyped on the first part of the row
 only, and only together with #cmd("O") in #cmd("NP"): the output goes to the
@@ -653,7 +653,7 @@ printed.
 
 *Limiting the list.* #cmd("O") with up to seven classes written directly after
 it, and
-forms after them, as in #cmd("OA STD"); the forms may hold #cmd("*") and
+forms after them, as in #cmd("OA STD")\; the forms may hold #cmd("*") and
 #cmd("%"). #cmd("PREFIX") and #cmd("DEST") limit the list too, #cmd("DEST") by
 the destination of the job, as on the Status panel.
 
@@ -674,7 +674,7 @@ change them.
 The Printer panel lists the JES2 printers of the system: their state, the forms
 and classes they print, and the job an active printer is printing. The title
 line reads #cmd("SDSF PRINTER DISPLAY"). The panel needs read access to
-#cmd("SDSF.OPER"); without it the message is #cmd("COMMAND NOT AUTHORIZED").
+#cmd("SDSF.OPER")\; without it the message is #cmd("COMMAND NOT AUTHORIZED").
 
 Each time the panel is shown, SDSF gives the JES2 command #cmd("$DU,PRTS")
 and reads the answer from the system log, so the command and its answer appear
@@ -730,7 +730,7 @@ these gives #cmd("PARM INVALID"), and a fifth word #cmd("TOO MANY PARMS").
 #cmd("SDEST1") change what the printer is set to, by the JES2 command
 #cmd("$T") with #cmd("F="), #cmd("Q="), #cmd("S="), #cmd("C=") and #cmd("R=")
 (@ref-actions). #cmd("SFORM") and #cmd("SCLASS") share one field. The change
-needs update access to #cmd("SDSF.OPER"); the panel says
+needs update access to #cmd("SDSF.OPER")\; the panel says
 #cmd("COMMAND ISSUED"), and Enter shows the new value. A value that is not
 valid gives #cmd("INVALID SYNTAX") for #cmd("SFORM"), #cmd("SFCB") and
 #cmd("SEP"),
