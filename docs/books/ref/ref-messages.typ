@@ -109,8 +109,7 @@ name the commands that give each one; their syntax is in @ref-cmd.
       does not know the action character that you typed in the NP column (on
       ST, DA, PR and INIT). The command or the character stays where you typed
       it, so that you can correct it. Check the spelling. On I, O, H and the Job
-      Data Set panel an unknown character gives #cmd("ACTION NOT AVAILABLE
-      YET") instead.],
+      Data Set panel an unknown character gives #cmd("ACTION NOT AVAILABLE YET") instead.],
     [#msg("TOO FEW PARMS")], [The command needs more parameters. It is given by
       #cmd("LOCATE") without a line; #cmd("INPUT"), #cmd("SET"),
       #cmd("FINDLIM") and #cmd("SYSID") without a parameter; #cmd("PRINT") with

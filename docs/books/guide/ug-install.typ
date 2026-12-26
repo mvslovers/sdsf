@@ -132,9 +132,7 @@ looks wrong in three places, and is right:
 The Reference explains each of them in Appendix B, "The Return Codes of a
 First Installation". Then check that the work happened:
 
-+ The output of the step #cmd("APPLY") has #cmd("HMA2380 COPY SUCCESSFUL -
-  MOD=ISFISP - LMOD=ISFISP - LIBRARY=ISFLINK") and #cmd("HMA2391 LINK
-  SUCCESSFUL") for #cmd("IGX00011") into #cmd("LPALIB").
++ The output of the step #cmd("APPLY") has #cmd("HMA2380 COPY SUCCESSFUL - MOD=ISFISP - LMOD=ISFISP - LIBRARY=ISFLINK") and #cmd("HMA2391 LINK SUCCESSFUL") for #cmd("IGX00011") into #cmd("LPALIB").
 + #cmd("SYS1.LPALIB") has the member #cmd("IGX00011").
 + #cmd("ISF.LINKLIB") has the member #cmd("ISFISP") and no
   #cmd("IGX00011"). #cmd("ISF.ISFPLIB") has #cmd("ISFLIST"), #cmd("ISFMENU")
@@ -143,8 +141,7 @@ First Installation". Then check that the work happened:
 
 Then submit #cmd("sdsf-1.2.0-accept.jcl"). It accepts #cmd("TISF120") into the
 distribution libraries and deletes the staging libraries. It ends with return
-code 4 for the same reason as #cmd("APPLY"): #cmd("HMA2471 BLDL FAILED IN
-LIBRARY AOST4") appears before #cmd("IGX00011") is first put there. Check
+code 4 for the same reason as #cmd("APPLY"): #cmd("HMA2471 BLDL FAILED IN LIBRARY AOST4") appears before #cmd("IGX00011") is first put there. Check
 that #cmd("ISF.AISFLOAD") has #cmd("ISFISP"), #cmd("SYS1.AOST4") has
 #cmd("IGX00011"), #cmd("ISF.AISFPLIB") has the panels and
 #cmd("ISF.AISFCLST") has the CLIST.
@@ -204,8 +201,7 @@ IPL with CLPA:
 
 - On TK5, #cmd("IEASYS00") already says #cmd("CLPA"), so any IPL loads the
   link pack area again.
-- On MVS/CE, Hercules answers the prompt #cmd("IEA101A SPECIFY SYSTEM
-  PARAMETERS") by itself, so there is no chance to type #cmd("CLPA"). Put
+- On MVS/CE, Hercules answers the prompt #cmd("IEA101A SPECIFY SYSTEM PARAMETERS") by itself, so there is no chance to type #cmd("CLPA"). Put
   #cmd("CLPA,") into #cmd("SYS1.PARMLIB(IEASYS00)") (for example after the
   #cmd("BLDLF") line), IPL, and take it out again afterwards. This IPL also
   shows #cmd("IEA357I ERRORS IN IEAPAK00 LIST") for seven IBM modules. That is
@@ -395,8 +391,7 @@ system answers with #cmd("IEE136I"), SDSF got the authorized state from its
 own SVC routine.
 
 Take a user of a group that has no access to #cmd("SVC244"). On a stock
-MVS/CE system the group ADMIN has READ on it (#cmd("FACILITYSVC244 ... ADMIN
-READ") in the RAKF profiles), so an ADMIN user passes the check without
+MVS/CE system the group ADMIN has READ on it (#cmd("FACILITYSVC244 ... ADMIN READ") in the RAKF profiles), so an ADMIN user passes the check without
 #cmd("IGX00011"). Give that user's group UPDATE on #cmd("SDSF.OPER"), with a
 line of its own, for the check.
 
@@ -524,8 +519,7 @@ lists them all.
     [#cmd("APPLY") ends with return code 4, and #cmd("ACCEPT") ends with 4.],
       [#cmd("IGX00011") is not in #cmd("SYS1.LPALIB") and #cmd("SYS1.AOST4")
        yet (#cmd("HMA2391 LINK SUCCESSFUL") with #cmd("RETURN CODE=08") and
-       #cmd("IEW0342") in #cmd("APPLY")\; #cmd("HMA2471 BLDL FAILED IN LIBRARY
-       AOST4") in #cmd("ACCEPT")).],
+       #cmd("IEW0342") in #cmd("APPLY")\; #cmd("HMA2471 BLDL FAILED IN LIBRARY AOST4") in #cmd("ACCEPT")).],
       [Nothing on a first installation. Check the work as in
        @ug-install-inst.],
     [The installation job stops after #cmd("ASSEM"), and the SYSMOD is not
@@ -600,8 +594,7 @@ either is missing, the same few messages appear. Look at RAKF first.
       [Give the access. If the user has it, the authorized state is missing, as
        in the next rows.],
     [#cmd("COMMAND NOT AUTHORIZED") on an action character or a #cmd("/")
-      command, #cmd("LOG NOT READABLE") on the log, #cmd("REPLIES NOT
-      READABLE") at the end of the log, or #cmd("NOT AUTHORIZED") on #cmd("P")
+      command, #cmd("LOG NOT READABLE") on the log, #cmd("REPLIES NOT READABLE") at the end of the log, or #cmd("NOT AUTHORIZED") on #cmd("P")
       on the Status panel, and RAKF writes a refusal of SVC 244 on the console.],
       [SDSF did not get the authorized state from its own SVC routine, and the
        user has no access to #cmd("SVC244").],
