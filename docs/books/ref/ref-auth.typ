@@ -143,17 +143,26 @@ JESSPOOL*                                           ADMIN   UPDATE
 ```)
 
 With these lines every user sees their own jobs, and the group ADMIN sees and
-handles all jobs, the log, the printers and the initiators. With RAKF 2.0.0 the profile for
-#cmd("SDSF.OPER") can also be made with the RAKF commands, which write the
-same lines into the table and need the reload as well:
+handles all jobs, the log, the printers and the initiators.
+
+#idx("RDEFINE")#idx("PERMIT")
+From RAKF 2.0.0 on, make the profiles with the RAKF commands, not by editing the
+table. These write the lines above:
 
 #screen(```
 RDEFINE SDSF.OPER CLASS(FACILITY) UACC(NONE)
 PERMIT SDSF.OPER CLASS(FACILITY) ID(ADMIN) ACCESS(UPDATE)
+RDEFINE * CLASS(JESSPOOL) UACC(NONE)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
 ```)
 
+A profile that exists keeps its universal access\; the _SDSF User's Guide_,
+"Worked RAKF Examples", says how to change it. Edit the table by hand only with
+a RAKF before 2.0.0, which has no such commands, and read the console after the
+reload, before the next IPL.
+
 Either way, RAKF must reload its profile table before the profiles take
-effect: with RAKF 2.0.0, start the procedure #cmd("RAKFPROF"). The load stops
+effect: start the procedure #cmd("RAKFPROF"). The load stops
 with the abend U0400 if a profile has a line for a group but no line without a
 group\; RAKF then keeps the table it had.
 
