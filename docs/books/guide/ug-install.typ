@@ -353,21 +353,36 @@ only their own jobs and none of the system.
   UPDATE adds the other actions on printers and initiators and the operator
   commands given with #cmd("/").
 
-On TK5 and on MVS/CE, RAKF reads its profiles from
-#cmd("SYS1.SECURE.CNTL(PROFILES)"), kept in sort order. The class goes in
-columns 1 to 8, the profile from column 9, the group from column 53 and the
-access from column 61. For each profile, the line without a group comes
-first:
+Make these profiles with the RAKF commands, not by editing the table. RAKF has
+them from 2.0.0 on. Run them under a user with the SPECIAL authority in the
+group #cmd("RAKFADM"), each starting in column 1:
+
+#code("RDEFINE SDSF.OPER CLASS(FACILITY) UACC(NONE)
+PERMIT SDSF.OPER CLASS(FACILITY) ID(ADMIN) ACCESS(UPDATE)
+RDEFINE * CLASS(JESSPOOL) UACC(NONE)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)")
+
+Then #cmd("S RAKFPROF") reloads the profiles. With these profiles every user
+sees their own jobs, and the group ADMIN sees and handles all jobs, the log, the
+printers and the initiators. #cmd("UACC(READ)") instead of #cmd("UACC(NONE)")
+lets everyone see.
+
+TK5 Update 6 and MVS/CE 4.1.2 come with both profiles\; there #cmd("RDEFINE")
+answers #cmd("RDEFINE: Profile already defined"). @ug-access-examples says what
+they allow and how to change them.
+
+On TK5 and on MVS/CE, the commands write the member
+#cmd("SYS1.SECURE.CNTL(PROFILES)"). The class goes in columns 1 to 8, the
+profile from column 9, the group from column 53 and the access from column 61:
 
 #code("FACILITYSDSF.OPER                                           NONE
 FACILITYSDSF.OPER                                   ADMIN   UPDATE
 JESSPOOL*                                                   NONE
 JESSPOOL*                                           ADMIN   UPDATE")
 
-With these lines every user sees their own jobs, and the group ADMIN sees and
-handles all jobs, the log, the printers and the initiators. Give #cmd("READ")
-instead of #cmd("NONE") in a line without a group to let everyone see. Then
-#cmd("S RAKFPROF") reloads the profiles.
+A RAKF before 2.0.0 has no such commands. There you write these lines into the
+member, in sort order, the line without a group first. Then run
+#cmd("S RAKFPROF") and read the console before the next IPL.
 
 Chapter 9, "Who May Do What" (@ug-access), has worked examples. The _SDSF
 Reference_, chapter "Authorization", describes every check SDSF makes.

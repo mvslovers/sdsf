@@ -361,11 +361,30 @@ FTPD uses. SDSF asks for the entity `<owner>.<jobname>.<jobid>`, for example
 | READ | the LOG with the outstanding replies, PR and INIT, and `D` on printers and initiators. DA also shows the system's address spaces |
 | UPDATE | also the other actions on printers and initiators, and `/` operator commands |
 
-On TK5 and MVS/CE, RAKF reads its profiles from `SYS1.SECURE.CNTL(PROFILES)`.
-RAKF 2.0.0 sorts the table itself when it loads it; with an earlier RAKF, keep
-the table in sort order. The class goes in columns 1-8, the profile from
-column 9, the group from column 53 and the access from column 61. For each
-profile, the line without a group comes first:
+Make the profiles with the RAKF commands, not by editing the table. RAKF has
+them from 2.0.0 on (TK5 Update 6: 2.1.1, MVS/CE 4.1.2: 2.1.0). Run them in TSO
+under a user with the SPECIAL authority in the group `RAKFADM`, each starting in
+column 1, then reload with `S RAKFPROF`:
+
+```
+RDEFINE SDSF.OPER CLASS(FACILITY) UACC(NONE)
+PERMIT SDSF.OPER CLASS(FACILITY) ID(ADMIN) ACCESS(UPDATE)
+RDEFINE * CLASS(JESSPOOL) UACC(NONE)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
+```
+
+With these profiles every user sees their own jobs, and the group ADMIN sees
+and handles all jobs, the log, the printers and the initiators. `UACC(READ)`
+instead of `UACC(NONE)` lets everyone see.
+
+TK5 Update 6 and MVS/CE 4.1.2 come with both profiles, each with UPDATE for
+ADMIN; the universal access is READ on TK5 Update 6 and NONE on MVS/CE. There
+`RDEFINE` answers `RDEFINE: Profile already defined` and changes nothing. To
+change the universal access, `RDELETE` the profile, then define it and its
+permits again. `LISTP SDSF` and `LISTP *` show what RAKF has loaded.
+
+The commands write `SYS1.SECURE.CNTL(PROFILES)`: the class in columns 1-8, the
+profile from column 9, the group from column 53 and the access from column 61.
 
 ```
 FACILITYSDSF.OPER                                           NONE
@@ -374,10 +393,9 @@ JESSPOOL*                                                   NONE
 JESSPOOL*                                           ADMIN   UPDATE
 ```
 
-With these lines every user sees their own jobs, and the group ADMIN sees
-and handles all jobs, the log, the printers and the initiators. Give `READ`
-instead of `NONE` in a line without a group to let everyone see. Then
-`S RAKFPROF` reloads the profiles.
+A RAKF before 2.0.0 has no such commands. There you write these lines into the
+member, in sort order, the line without a group first. Then run `S RAKFPROF` and
+read the console before the next IPL.
 
 ## 9. Start and check
 

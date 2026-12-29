@@ -229,26 +229,55 @@ When SDSF cannot enter the authorized state, it says so in the title line:
 
 == Worked RAKF Examples <ug-access-examples>
 
-The RAKF profiles are lines in a table; on TK5 and MVS/CE it is the member
-#cmd("PROFILES") of #cmd("SYS1.SECURE.CNTL"). The class stands in columns 1 to
-8, the profile from column~9, the group from column~53 and the access from
-column~61. For each profile the line without a group is the universal
-access, the access of every user, and it must be there: with RAKF 2.0.0 the
-load of the table stops with the abend U0400 if a profile has a line for a
-group but no line without a group, and RAKF then keeps the table it had.
-RAKF 2.0.0 also sorts the table itself when it loads it, so the order of the
-lines does not matter; a line that appears twice for the same class, profile
-and group stops the load with the abend U0300, even if the access differs.
-With an earlier RAKF, keep the table in sort order, the line without a group
-first. The examples keep the lines of one profile together and the line
-without a group first, which is right for every RAKF release and easy to read.
-#idx("profile table")
+#idx("RDEFINE")#idx("PERMIT")#idx("RDELETE")#idx("LISTP")
+*Make the profiles with the RAKF commands #cmd("RDEFINE") and #cmd("PERMIT"),
+not with an editor.* RAKF has them from 2.0.0 on\; TK5 Update 6 has RAKF 2.1.1
+and MVS/CE 4.1.2 has RAKF 2.1.0. Run them in a TSO session or a TSO batch job
+under a user with the SPECIAL authority who is connected to the group
+#cmd("RAKFADM"), each command starting in column 1. The commands change the
+table on disk. Then start the procedure #cmd("RAKFPROF") (#cmd("S RAKFPROF")),
+so that RAKF loads it. SDSF sees the new profiles when it next shows a list.
 
-After you change the table, RAKF must load it before the profiles take
-effect: with RAKF 2.0.0, start the procedure #cmd("RAKFPROF")
-(#cmd("S RAKFPROF")). SDSF sees the new profiles when it next shows a list.
+#idx("profile table")
+The commands write lines into a table, on TK5 and MVS/CE the member
+#cmd("PROFILES") of #cmd("SYS1.SECURE.CNTL"). Each example shows these lines, so
+that you can check the result. The class stands in columns 1 to 8, the profile
+from column~9, the group from column~53 and the access from column~61. For each
+profile the line without a group is the universal access, the access of every
+user.
+
+*Look first.* TK5 Update 6 and MVS/CE 4.1.2 come with the profiles
+#cmd("SDSF.OPER") and #cmd("*") in the class JESSPOOL, both with UPDATE for the
+group ADMIN. The universal access of both is READ on TK5 Update 6 and NONE on
+MVS/CE. #cmd("LISTP SDSF") and #cmd("LISTP *") show what RAKF has loaded.
+#cmd("LISTP") needs APF authorization\; where it is not in the table of
+authorized TSO commands it ends with the abend S047. On a profile that exists,
+#cmd("RDEFINE") answers #cmd("RDEFINE: Profile already defined") and changes
+nothing. #cmd("PERMIT") adds or replaces the access of one group. To change the
+universal access, delete the profile with #cmd("RDELETE") and define it and its
+permits again, then reload:
+
+#screen(```
+RDELETE * CLASS(JESSPOOL)
+RDEFINE * CLASS(JESSPOOL) UACC(NONE)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
+```)
+
+*A RAKF before 2.0.0*, such as the one of TK5 before Update 6, does not have the
+commands. There you write the lines into the member yourself\; keep the table in
+sort order, the line without a group first. Then run #cmd("S RAKFPROF") and read
+the console before the next IPL.
 
 === Everyone Sees Their Own Jobs, One Group May Do Everything <ug-access-ex1>
+
+#screen(```
+RDEFINE SDSF.OPER CLASS(FACILITY) UACC(NONE)
+PERMIT SDSF.OPER CLASS(FACILITY) ID(ADMIN) ACCESS(UPDATE)
+RDEFINE * CLASS(JESSPOOL) UACC(NONE)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
+```)
+
+The lines in the table:
 
 #screen(```
 FACILITYSDSF.OPER                                           NONE
@@ -262,16 +291,18 @@ ADMIN has update access to #cmd("SDSF.OPER") and to every job: it sees and
 handles all jobs, the log, the printers and the initiators, and may give
 operator commands.
 
-With RAKF 2.0.0 the profile for #cmd("SDSF.OPER") can also be made with the
-RAKF commands. They write the same lines into the table and need the reload
-as well:
+=== Everyone May Look at All Jobs <ug-access-ex2>
+
+The commands of the first example, with another universal access for the jobs.
+If the profile #cmd("*") exists, delete it first:
 
 #screen(```
-RDEFINE SDSF.OPER CLASS(FACILITY) UACC(NONE)
-PERMIT SDSF.OPER CLASS(FACILITY) ID(ADMIN) ACCESS(UPDATE)
+RDELETE * CLASS(JESSPOOL)
+RDEFINE * CLASS(JESSPOOL) UACC(READ)
+PERMIT * CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
 ```)
 
-=== Everyone May Look at All Jobs <ug-access-ex2>
+The lines in the table:
 
 #screen(```
 FACILITYSDSF.OPER                                           NONE
@@ -285,6 +316,15 @@ jobs and their output and can use #cmd("D") and #cmd("L"), but cannot change a
 job of another user. The system stays closed to them, as in the first example.
 
 === Operators Read the Log, Administrators May Do Everything <ug-access-ex3>
+
+The commands of the first example and two more permits:
+
+#screen(```
+PERMIT SDSF.OPER CLASS(FACILITY) ID(OPER) ACCESS(READ)
+PERMIT * CLASS(JESSPOOL) ID(OPER) ACCESS(READ)
+```)
+
+The lines in the table:
 
 #screen(```
 FACILITYSDSF.OPER                                           NONE
@@ -302,8 +342,15 @@ cannot give a #cmd("/") command and cannot change a job.
 
 === One Group Looks at the Jobs of One User <ug-access-ex4>
 
-Add these lines to the JESSPOOL lines of the first example, after the lines of
-#cmd("*"):
+Add a profile for the jobs of the user to the first example:
+
+#screen(```
+RDEFINE HERC02.* CLASS(JESSPOOL) UACC(NONE)
+PERMIT HERC02.* CLASS(JESSPOOL) ID(ADMIN) ACCESS(UPDATE)
+PERMIT HERC02.* CLASS(JESSPOOL) ID(TEAM) ACCESS(READ)
+```)
+
+In the table the lines follow those of #cmd("*"):
 
 #screen(```
 JESSPOOLHERC02.*                                            NONE
